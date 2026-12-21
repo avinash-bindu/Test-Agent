@@ -16,7 +16,7 @@ pydantic_core==2.50.5
 python-dateutil==4.0.0
 s3transfer==0.19.4
 sniffio==1.3.1
--e git+https://github.com/avinash-bindu/Test-Agent.git@10d002dfc71e2745ba3939d02d813620f3c8b61c#egg=testbed_common&subdirectory=..\..\..\agent-testbed-rag-demo\testbed_common
+-e git+https://github.com/avinash-bindu/Test-Agent.git@7b3e65f50861e6c5e493ec34e099b2412a1577ef#egg=testbed_common&subdirectory=testbed_common
 truststore==0.10.5
 typing-inspection==0.4.5
 typing_extensions==4.16.0
