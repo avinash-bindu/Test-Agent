@@ -1,0 +1,54 @@
+{
+  "active": "mock-openai",
+  "profiles": {
+    "mock-openai": {
+      "transport": "openai",
+      "base_url": "http://127.0.0.1:9100/v1",
+      "api_key": "testbed-key",
+      "model": "testbed-model",
+      "embed_model": "testbed-embed"
+    },
+    "mock-bedrock-sdk": {
+      "transport": "bedrock-sdk",
+      "region": "us-east-1",
+      "endpoint_url": "http://127.0.0.1:9100",
+      "aws_access_key_id": "testbed",
+      "aws_secret_access_key": "testbed",
+      "model": "testbed-bedrock-model",
+      "embed_model": "testbed-titan-sdk"
+    },
+    "mock-bedrock-api-key": {
+      "transport": "bedrock-api-key",
+      "region": "us-east-1",
+      "endpoint_url": "http://127.0.0.1:9100",
+      "api_key": "testbed-key",
+      "model": "testbed-bedrock-model",
+      "embed_model": "testbed-titan-http"
+    },
+    "openai": {
+      "transport": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "api_key": "",
+      "model": "gpt-4o-mini",
+      "embed_model": "text-embedding-3-small"
+    },
+    "bedrock-sdk": {
+      "transport": "bedrock-sdk",
+      "region": "us-east-1",
+      "model": "us.amazon.nova-lite-v1:0",
+      "embed_model": "amazon.titan-embed-text-v2:0"
+    },
+    "bedrock-api-key": {
+      "transport": "bedrock-api-key",
+      "region": "us-east-1",
+      "api_key": "",
+      "model": "us.amazon.nova-lite-v1:0",
+      "embed_model": "amazon.titan-embed-text-v2:0"
+    }
+  },
+  "databases": {
+    "knowledge": "host=127.0.0.1 port=55432 dbname=knowledge user=postgres sslmode=disable",
+    "records": "host=127.0.0.1 port=55432 dbname=records user=postgres sslmode=disable",
+    "admin": "host=127.0.0.1 port=55432 dbname=postgres user=postgres sslmode=disable"
+  }
+}
