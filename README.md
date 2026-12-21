@@ -12,9 +12,11 @@ It runs offline and deterministically (a scripted model stands in for the LLM), 
 | `risk` | 9103 | CrewAI 1.15.30 | Scores the refund, approve or escalate | kickoff transcript kept by the service (CrewAI has none) | CrewAI `Memory` (LanceDB), scope `/customer/<id>` |
 | `refund` | 9104 | Google ADK 2.13.0 | Issues the refund (the only money-moving agent) | `DatabaseSessionService` events + state | ADK `user:` / `app:` scoped state + ledger |
 | `notify` | 9105 | AutoGen 0.7.5 | E-mails the customer (writes an outbox file) | `agent.save_state()` JSON | `ListMemory` contact log |
-| LLM gateway | 9100 | stdlib | Scripted OpenAI-compatible model + embeddings | | |
+| LLM gateway | 9100 | stdlib | Scripted OpenAI-compatible and Bedrock-compatible model + embeddings | | |
 
 Diagrams are Mermaid: [components](docs/diagrams/components.mmd), [one request end to end](docs/diagrams/refund-sequence.mmd), [memory model](docs/diagrams/memory-model.mmd). Design notes: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+Separate from the five agents, **[a RAG governance target](docs/RAG.md)** (`rag`, port 9106) covers model and database interception, with OpenAI, Bedrock SDK and Bedrock API key transports switched by a config file.
 
 ## Run it
 

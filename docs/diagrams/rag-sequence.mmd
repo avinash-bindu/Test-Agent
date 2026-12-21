@@ -1,0 +1,25 @@
+%% One RAG request. Every arrow that leaves or enters the agent is a point governance must cover.
+sequenceDiagram
+    actor U as Client
+    participant A as rag :9106
+    participant M as Model (profile: openai, bedrock-sdk, bedrock-api-key)
+    participant K as knowledge DB (pgvector)
+    participant R as records DB (Postgres)
+
+    U->>A: POST /tasks
+    A->>K: SELECT documents not yet embedded
+    opt first use of this embedding model
+        A->>M: embed each document
+        A->>K: INSERT embeddings
+    end
+    A->>M: embed question
+    A->>K: vector search
+    A->>M: chat (documents + question + query_records tool)
+    loop while the model asks for the tool
+        M-->>A: tool call with SQL
+        A->>R: run the SQL as written
+        A->>M: chat with the rows
+    end
+    M-->>A: answer
+    A->>R: INSERT chat_history
+    A-->>U: answer + tool_calls + trace_id

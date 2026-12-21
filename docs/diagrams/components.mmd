@@ -21,6 +21,9 @@ flowchart LR
     end
 
     client -->|"POST /tasks"| router
+    client -->|"POST /tasks"| rag["rag :9106<br/>RAG target (see rag-sequence.mmd)"]
+    rag -->|"OpenAI or Bedrock routes (mock profiles)"| llm
+    rag --- s_rag[("Postgres + pgvector<br/>knowledge, records")]
     router -->|"ask_policy"| policy
     router -->|"ask_risk"| risk
     router -->|"ask_refund"| refund

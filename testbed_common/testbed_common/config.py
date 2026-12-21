@@ -20,6 +20,7 @@ PORTS = {
     "risk": 9103,
     "refund": 9104,
     "notify": 9105,
+    "rag": 9106,
 }
 
 LLM_BASE_URL = os.environ.get("TESTBED_LLM_BASE_URL", f"http://{HOST}:{PORTS['llm']}/v1")

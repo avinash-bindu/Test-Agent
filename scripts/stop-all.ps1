@@ -6,7 +6,7 @@ if (Test-Path $file) {
     Remove-Item $file
 }
 # Also free the ports in case a service was started by hand.
-foreach ($port in 9100..9105) {
+foreach ($port in 9100..9106) {
     Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue |
         ForEach-Object { taskkill /T /F /PID $_.OwningProcess 2>$null | Out-Null }
 }
