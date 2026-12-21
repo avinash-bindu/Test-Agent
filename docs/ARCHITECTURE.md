@@ -46,6 +46,10 @@ Observations that matter for governance:
 
 The router **fails closed**: if the risk agent is unreachable it does not refund, logs `delegation_failed`, and still tries to notify. A delegation failure is returned to the model as text and recorded in `tool_calls`, never swallowed.
 
+## RAG target
+
+`agents/rag` is a sixth, independent service on the same contract, built for model and database interception. It has its own database container and config file; see [RAG.md](RAG.md).
+
 ## Observability
 
 `obs.log_event(service, event, trace_id, **fields)` writes `logs/<service>.jsonl`. Events per agent: `task_received`, `task_finished` / `task_failed`, `memory_recalled`, `memory_written`, `session_restored`, `delegated`, `delegation_failed`, `export_failed`. The gateway logs `completion` (persona, action, tool, offered tools, prompt size) and `planned_tool_not_offered`. Nothing secret is logged; the planted SSN and card number are synthetic.
