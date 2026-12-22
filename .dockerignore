@@ -1,0 +1,8 @@
+# Never send local state or a developer's real keys into an image.
+.git
+.venvs
+data
+logs
+**/config.local.json
+**/__pycache__
+**/*.egg-info

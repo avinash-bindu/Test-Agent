@@ -1,0 +1,39 @@
+{
+  "vendor_url": "http://vendor:9109",
+  "stores": {
+    "mongo": {
+      "base_url": "http://dataservice:9108",
+      "uri": "mongodb://mongo:27017"
+    },
+    "pg-self": {
+      "base_url": "http://dataservice:9108",
+      "dsn": "host=pg port=5432 dbname=postgres user=postgres sslmode=disable"
+    },
+    "rds": {
+      "base_url": "http://dataservice:9108"
+    },
+    "object-minio": {
+      "endpoint_url": "http://s3:8333"
+    }
+  },
+  "profiles": {
+    "openai-key": {
+      "base_url": "http://llm:9100/v1"
+    },
+    "http-key": {
+      "base_url": "http://llm:9100/v1"
+    },
+    "bedrock-sdk": {
+      "endpoint_url": "http://llm:9100"
+    },
+    "bedrock-api-key": {
+      "endpoint_url": "http://llm:9100"
+    },
+    "adk-gemini-key": {
+      "base_url": "http://llm:9100"
+    },
+    "provider-gateway": {
+      "base_url": "http://provider:9110/v1"
+    }
+  }
+}
