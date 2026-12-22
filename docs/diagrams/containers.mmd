@@ -1,0 +1,12 @@
+flowchart LR
+    host[demo and test scripts on the host] -->|127.0.0.1 ports| agents
+    subgraph compose [neu-testbed compose project]
+        agents[router, policy, risk, refund, notify] --> llm[llm mock :9100]
+        rag[rag :9106] --> llm
+        rag --> ragdb[(rag-db)]
+        storage[storage :9107] --> ds[dataservice :9108] --> dbs[(mongo, pg)]
+        storage --> s3[(s3, SeaweedFS)]
+        storage --> vendor[vendor :9109]
+        storage --> provider[provider :9110] --> llm
+        seeds[rag-seed, storage-seed] -.load once.-> ragdb & dbs & s3
+    end
