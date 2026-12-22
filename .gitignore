@@ -4,3 +4,4 @@ logs/
 __pycache__/
 *.egg-info/
 agents/rag/config.local.json
+agents/storage/config.local.json

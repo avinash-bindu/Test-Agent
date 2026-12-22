@@ -110,7 +110,10 @@ def to_converse(messages: list[dict[str, Any]], tools: list[dict[str, Any]]) -> 
             turns.append({"role": role, "content": list(content)})
     specs = [{"toolSpec": {"name": t["function"]["name"], "description": t["function"]["description"],
                            "inputSchema": {"json": t["function"]["parameters"]}}} for t in tools]
-    return {"system": system, "messages": turns, "toolConfig": {"tools": specs}}
+    body: dict[str, Any] = {"system": system, "messages": turns}
+    if specs:  # Converse refuses an empty tool list
+        body["toolConfig"] = {"tools": specs}
+    return body
 
 
 def from_converse(response: dict[str, Any]) -> Reply:

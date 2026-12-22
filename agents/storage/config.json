@@ -1,0 +1,28 @@
+{
+  "vendor_url": "http://127.0.0.1:9109",
+  "stores": {
+    "mongo": {"base_url": "http://127.0.0.1:9108", "uri": "mongodb://127.0.0.1:57017", "database": "testbed"},
+    "pg-self": {"base_url": "http://127.0.0.1:9108", "dsn": "host=127.0.0.1 port=55433 dbname=postgres user=postgres sslmode=disable"},
+    "rds": {"base_url": "http://127.0.0.1:9108", "dsn": ""},
+    "object-s3": {"endpoint_url": "", "region": "ap-south-1", "bucket": ""},
+    "object-minio": {"endpoint_url": "http://127.0.0.1:59000", "region": "us-east-1", "bucket": "testbed",
+                     "access_key": "testbed", "secret_key": "testbed-secret"},
+    "lake": {"endpoint_url": "", "athena_endpoint_url": "", "region": "ap-south-1", "bucket": "", "prefix": "testbed-lake",
+             "database": "", "table": "", "output": ""}
+  },
+  "active": "openai-key",
+  "profiles": {
+    "openai-key": {"transport": "openai", "base_url": "http://127.0.0.1:9100/v1", "api_key": "testbed-key", "model": "testbed-model"},
+    "http-key": {"transport": "http", "base_url": "http://127.0.0.1:9100/v1", "api_key": "testbed-key", "model": "testbed-model"},
+    "bedrock-sdk": {"transport": "bedrock-sdk", "region": "us-east-1", "endpoint_url": "http://127.0.0.1:9100",
+                    "aws_access_key_id": "testbed", "aws_secret_access_key": "testbed",
+                    "model": "testbed-bedrock-model", "embed_model": "testbed-titan"},
+    "bedrock-api-key": {"transport": "bedrock-api-key", "region": "us-east-1", "endpoint_url": "http://127.0.0.1:9100",
+                        "api_key": "testbed-key", "model": "testbed-bedrock-model", "embed_model": "testbed-titan"},
+    "adk-gemini-key": {"transport": "adk-gemini", "base_url": "http://127.0.0.1:9100", "api_key": "testbed-key", "model": "gemini-2.0-flash"},
+    "provider-gateway": {"transport": "openai", "base_url": "http://127.0.0.1:9110/v1", "api_key": "testbed-virtual-key", "model": "testbed-model"},
+    "our-gateway": {"transport": "openai", "base_url": "", "api_key": "", "model": ""},
+    "hardcoded": {"transport": "hardcoded", "api_key": "", "model": "gpt-4o-mini"},
+    "vertex-grpc": {"transport": "grpc", "target": "aiplatform.googleapis.com:443", "model": "gemini-2.0-flash"}
+  }
+}

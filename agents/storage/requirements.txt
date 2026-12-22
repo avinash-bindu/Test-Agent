@@ -1,0 +1,7 @@
+openai>=3,<4
+boto3
+psycopg[binary]
+pymongo
+pyarrow
+google-adk>=2,<3
+grpcio
