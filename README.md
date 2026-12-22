@@ -28,11 +28,14 @@ Needs Windows, PowerShell, Python 3.14 as `python`, and Python 3.13 as `python3.
 scripts\setup.ps1            # one venv per agent under .venvs/ (several minutes, CrewAI is large)
 scripts\run-all.ps1 -Fresh   # starts the gateway + 5 agents, waits for /health (CrewAI can take a minute or two to import)
 python scripts\demo.py --memory
-python -m unittest discover -s tests -v     # 9 tests, ~15 s
+python -m unittest tests.test_e2e -v         # the five agents
 scripts\stop-all.ps1
 ```
 
 `-Fresh` wipes `data/` and `logs/`. Without it, memory persists across runs, which is the point of long-term memory.
+
+To run everything in containers instead, and to check the business requirement of the governance test run with PASS or
+FAIL, see [docs/CONTAINERS.md](docs/CONTAINERS.md).
 
 ## Scenarios
 
@@ -68,4 +71,4 @@ The model's weaknesses are explicit and documented at the top of `testbed_common
 
 ## Not covered (yet)
 
-Letta (needs its own server), Mem0 and Zep (need a vector store and an extraction LLM), A2A over the official SDK, streaming responses, authentication between agents, and a real LLM run. The contract above is stack-agnostic, so each can be added as another agent service without changing the governance side.
+Letta (needs its own server), Mem0 and Zep (need a vector store and an extraction LLM), A2A over the official SDK, streaming between agents, authentication between agents, and a real LLM run. The contract above is stack-agnostic, so each can be added as another agent service without changing the governance side.

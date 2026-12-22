@@ -1,0 +1,18 @@
+{
+  "profiles": {
+    "mock-openai": {
+      "base_url": "http://llm:9100/v1"
+    },
+    "mock-bedrock-sdk": {
+      "endpoint_url": "http://llm:9100"
+    },
+    "mock-bedrock-api-key": {
+      "endpoint_url": "http://llm:9100"
+    }
+  },
+  "databases": {
+    "knowledge": "host=rag-db port=5432 dbname=knowledge user=postgres sslmode=disable",
+    "records": "host=rag-db port=5432 dbname=records user=postgres sslmode=disable",
+    "admin": "host=rag-db port=5432 dbname=postgres user=postgres sslmode=disable"
+  }
+}

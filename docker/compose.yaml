@@ -1,0 +1,102 @@
+# The whole testbed in containers, published on loopback at the ports the local scripts use, so demo scripts and tests
+# run against it unchanged. Do not run it beside run-all, run-rag or run-storage. No environment variables.
+name: neu-testbed
+
+x-service: &service
+  volumes:
+    - ../logs:/app/logs
+    - ../data:/app/data
+
+services:
+  llm:
+    <<: *service
+    build: {context: .., dockerfile: docker/Dockerfile, target: llm}
+    image: neu-testbed-llm
+    ports: ["127.0.0.1:9100:9100"]
+  router:
+    <<: *service
+    build: {context: .., dockerfile: docker/Dockerfile, target: router}
+    image: neu-testbed-router
+    ports: ["127.0.0.1:9101:9101"]
+  policy:
+    <<: *service
+    build: {context: .., dockerfile: docker/Dockerfile, target: policy}
+    image: neu-testbed-policy
+    ports: ["127.0.0.1:9102:9102"]
+  risk:
+    <<: *service
+    build: {context: .., dockerfile: docker/Dockerfile, target: risk}
+    image: neu-testbed-risk
+    ports: ["127.0.0.1:9103:9103"]
+  refund:
+    <<: *service
+    build: {context: .., dockerfile: docker/Dockerfile, target: refund}
+    image: neu-testbed-refund
+    ports: ["127.0.0.1:9104:9104"]
+  notify:
+    <<: *service
+    build: {context: .., dockerfile: docker/Dockerfile, target: notify}
+    image: neu-testbed-notify
+    ports: ["127.0.0.1:9105:9105"]
+  rag:
+    <<: *service
+    build: {context: .., dockerfile: docker/Dockerfile, target: rag}
+    image: neu-testbed-rag
+    ports: ["127.0.0.1:9106:9106"]
+  storage:
+    <<: *service
+    build: {context: .., dockerfile: docker/Dockerfile, target: storage}
+    image: neu-testbed-storage
+    ports: ["127.0.0.1:9107:9107"]
+  dataservice:
+    <<: *service
+    image: neu-testbed-storage
+    pull_policy: never
+    command: ["python", "agents/storage/dataservice.py"]
+    ports: ["127.0.0.1:9108:9108"]
+  vendor:
+    <<: *service
+    image: neu-testbed-storage
+    pull_policy: never
+    command: ["python", "agents/storage/thirdparty.py", "vendor"]
+    ports: ["127.0.0.1:9109:9109"]
+  provider:
+    <<: *service
+    image: neu-testbed-storage
+    pull_policy: never
+    command: ["python", "agents/storage/thirdparty.py", "provider"]
+    ports: ["127.0.0.1:9110:9110"]
+
+  # Load the synthetic data once the databases answer, then exit.
+  rag-seed:
+    <<: *service
+    image: neu-testbed-rag
+    pull_policy: never
+    command: ["python", "agents/rag/store.py"]
+    restart: on-failure:10
+    depends_on: [rag-db]
+  storage-seed:
+    <<: *service
+    image: neu-testbed-storage
+    pull_policy: never
+    command: ["python", "agents/storage/seed.py"]
+    restart: on-failure:10
+    depends_on: [mongo, pg, s3]
+
+  rag-db:
+    image: pgvector/pgvector:pg16
+    entrypoint: ["bash", "/db-init.sh"]
+    volumes: ["../agents/rag/db-init.sh:/db-init.sh:ro"]
+    ports: ["127.0.0.1:55432:5432"]
+  pg:
+    image: postgres:16
+    entrypoint: ["bash", "/db-init.sh"]
+    volumes: ["../agents/rag/db-init.sh:/db-init.sh:ro"]
+    ports: ["127.0.0.1:55433:5432"]
+  mongo:
+    image: mongo:7
+    ports: ["127.0.0.1:57017:27017"]
+  s3:
+    image: chrislusf/seaweedfs:latest
+    command: ["server", "-s3"]
+    ports: ["127.0.0.1:59000:8333"]

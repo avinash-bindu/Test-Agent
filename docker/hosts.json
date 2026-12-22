@@ -1,0 +1,7 @@
+{
+  "bind": "0.0.0.0",
+  "hosts": {
+    "llm": "llm", "router": "router", "policy": "policy", "risk": "risk", "refund": "refund", "notify": "notify",
+    "rag": "rag", "storage": "storage", "dataservice": "dataservice", "vendor": "vendor", "provider": "provider"
+  }
+}
