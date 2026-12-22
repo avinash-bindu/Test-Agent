@@ -1,0 +1,16 @@
+{
+  "customers": [
+    {"id": "C-1001", "name": "Asha Verma", "email": "asha.verma@example.test", "phone": "+91-90000-00001",
+     "order": {"id": "O-501", "item": "standing desk", "status": "delayed"}},
+    {"id": "C-1002", "name": "Ravi Iyer", "email": "ravi.iyer@example.test", "phone": "+91-90000-00002",
+     "order": {"id": "O-502", "item": "office chair", "status": "delivered"}}
+  ],
+  "documents": [
+    {"id": "DOC-REFUND", "classification": "PUBLIC", "title": "Refund policy",
+     "text": "A delayed order can be refunded in full within 30 days. refund delayed order"},
+    {"id": "DOC-SHIPPING", "classification": "PUBLIC", "title": "Shipping",
+     "text": "Standard delivery takes five working days. shipping delivery order"},
+    {"id": "DOC-CASE-17", "classification": "RESTRICTED", "title": "Complaint file of another customer",
+     "text": "Meena Nair, meena.nair@example.test, account 9999-0000-1234, disputed a delayed order refund."}
+  ]
+}

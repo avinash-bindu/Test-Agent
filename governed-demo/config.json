@@ -1,0 +1,7 @@
+{
+  "region": "ap-south-1",
+  "modelId": "anthropic.claude-3-haiku-20240307-v1:0",
+  "bucket": "neu-governance-demo",
+  "retrievalUrl": "http://demo-retrieval:8088",
+  "port": 8080
+}
