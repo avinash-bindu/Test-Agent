@@ -20,7 +20,7 @@ from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 
-from .config import HOST, PORTS
+from .config import BIND, PORTS, agent_url
 from .obs import log_event
 
 
@@ -77,7 +77,7 @@ class AgentApp:
         return {
             "name": self.name,
             "stack": self.stack,
-            "url": f"http://{HOST}:{PORTS[self.name]}",
+            "url": agent_url(self.name),
             "skills": self.skills,
             "memory": self.memory_map,
             "contract": "a2a-lite/0.1",
@@ -171,7 +171,7 @@ def serve(app: AgentApp) -> None:
                 "trace_id": trace_id,
             })
 
-    server = ThreadingHTTPServer((HOST, PORTS[app.name]), Handler)
+    server = ThreadingHTTPServer((BIND, PORTS[app.name]), Handler)
     log_event(app.name, "listening", stack=app.stack, port=PORTS[app.name])
     try:
         server.serve_forever()

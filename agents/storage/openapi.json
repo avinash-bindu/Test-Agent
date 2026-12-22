@@ -1,0 +1,26 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Testbed data service", "version": "1.0.0"},
+  "paths": {
+    "/{store}/people": {
+      "parameters": [{"name": "store", "in": "path", "required": true, "schema": {"type": "string", "enum": ["mongo", "pg-self", "rds"]}}],
+      "get": {"operationId": "listPeople", "parameters": [{"name": "limit", "in": "query", "schema": {"type": "integer"}}],
+              "responses": {"200": {"description": "people", "content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Person"}}}}}}},
+      "post": {"operationId": "createPerson",
+               "requestBody": {"required": true, "content": {
+                 "application/json": {"schema": {"$ref": "#/components/schemas/Person"}},
+                 "application/x-www-form-urlencoded": {"schema": {"$ref": "#/components/schemas/Person"}}}},
+               "responses": {"201": {"description": "stored"}}}
+    },
+    "/{store}/people/{id}": {
+      "parameters": [{"name": "store", "in": "path", "required": true, "schema": {"type": "string", "enum": ["mongo", "pg-self", "rds"]}},
+                     {"name": "id", "in": "path", "required": true, "schema": {"type": "string"}}],
+      "get": {"operationId": "getPerson",
+              "responses": {"200": {"description": "one person", "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Person"}}}}}}
+    }
+  },
+  "components": {"schemas": {"Person": {"type": "object", "properties": {
+    "id": {"type": "string"}, "customer_id": {"type": "string"}, "name": {"type": "string"}, "email": {"type": "string"},
+    "mobile": {"type": "string"}, "pan": {"type": "string"}, "aadhaar": {"type": "string"}, "card": {"type": "string"},
+    "address": {"type": "string"}, "date_of_birth": {"type": "string"}, "marketing_consent": {"type": "string"}}}}}
+}
