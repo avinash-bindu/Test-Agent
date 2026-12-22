@@ -18,6 +18,8 @@ Diagrams are Mermaid: [components](docs/diagrams/components.mmd), [one request e
 
 Separate from the five agents, **[a RAG governance target](docs/RAG.md)** (`rag`, port 9106) covers model and database interception, with OpenAI, Bedrock SDK and Bedrock API key transports switched by a config file.
 
+A **[storage target](docs/STORAGE.md)** (`storage`, port 9107) covers MongoDB, PostgreSQL, object storage and a data lake, by HTTP and by driver, and every model-calling profile of the storage test runbook.
+
 ## Run it
 
 Needs Windows, PowerShell, Python 3.14 as `python`, and Python 3.13 as `python3.13` (CrewAI only; `tiktoken`/`regex` have no 3.14 wheels).

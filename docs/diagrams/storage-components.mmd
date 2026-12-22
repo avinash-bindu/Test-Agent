@@ -1,0 +1,9 @@
+flowchart LR
+    demo[storage_demo.py] --> agent[storage agent :9107]
+    agent -->|HTTP, governable| ds[data service :9108]
+    agent -->|S3 and Athena APIs, governable| obj[(S3, SeaweedFS, lake)]
+    agent -->|driver, not governable| db[(MongoDB, PostgreSQL, RDS)]
+    ds --> db
+    agent -->|people| vendor[vendor :9109]
+    agent -->|model call| mock[mock model :9100]
+    agent -->|virtual key| provider[provider :9110] --> mock
